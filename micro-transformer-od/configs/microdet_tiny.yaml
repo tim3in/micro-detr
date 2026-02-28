@@ -1,0 +1,33 @@
+seed: 42
+model:
+  num_classes: 20
+  input_size: 96
+  patch_size: 8
+  embed_dim: 32
+  num_blocks: 2
+  mlp_ratio: 2.0
+  num_queries: 10
+  attn_type: linear
+  dropout: 0.0
+train:
+  batch_size: 16
+  lr: 0.001
+  weight_decay: 0.0001
+  epochs: 20
+  cls_cost: 1.0
+  bbox_cost: 5.0
+  giou_cost: 2.0
+  eos_coef: 0.1
+  clip_grad: 1.0
+  device: cpu
+  num_workers: 2
+  amp: false
+data:
+  dataset: toy
+  data_root: data
+  image_size: 96
+  augment: true
+  toy_samples: 128
+eval:
+  conf_thresh: 0.2
+  max_dets: 20
